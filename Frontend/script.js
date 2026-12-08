@@ -24,115 +24,83 @@ if (footer) {
     footer.innerHTML = footer.innerHTML.replace("2026", year);
 }
 
-// ================= FETCH PROJECTS FROM BACKEND =================
+// ================= DISPLAY PROJECTS =================
+
+// Projects are displayed directly so GitHub Pages can show them
+// without requiring a deployed backend.
+
+const projects = [
+    {
+        title: "Smart Air Quality Monitoring",
+        description: "A smart system that monitors air quality using sensors and explores air quality prediction.",
+        technologies: ["Embedded Systems", "Sensors"]
+    },
+    {
+        title: "Smart Home Security Alarm",
+        description: "A sensor-based security system designed to detect activity and provide alerts.",
+        technologies: ["IoT", "Embedded Systems"]
+    },
+    {
+        title: "Virtual Circuit Simulator",
+        description: "A Python-based network simulation project exploring admission control and buffer size for bursty traffic.",
+        technologies: ["Python", "Computer Networks"]
+    },
+    {
+        title: "Personal Portfolio Website",
+        description: "A full-stack developer portfolio showcasing my skills, projects, and background using a responsive website with a backend and database.",
+        technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB"]
+    }
+];
 
 const projectsContainer = document.getElementById("projects-container");
 
-fetch("http://localhost:3000/api/projects")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Failed to fetch projects");
-        }
+if (projectsContainer) {
 
-        return response.json();
-    })
-    .then(projects => {
+    projectsContainer.innerHTML = "";
 
-        // Clear loading message
-        projectsContainer.innerHTML = "";
+    projects.forEach(project => {
 
-        // Create a card for every project
-        projects.forEach(project => {
+        const card = document.createElement("div");
+        card.className = "project-card";
 
-            const card = document.createElement("div");
-            card.className = "project-card";
+        const title = document.createElement("h3");
+        title.textContent = project.title;
 
-            const title = document.createElement("h3");
-            title.textContent = project.title;
+        const description = document.createElement("p");
+        description.textContent = project.description;
 
-            const description = document.createElement("p");
-            description.textContent = project.description;
+        const technologies = document.createElement("p");
+        technologies.textContent =
+            "Technologies: " + project.technologies.join(", ");
 
-            const technologies = document.createElement("p");
-            technologies.textContent =
-                "Technologies: " + project.technologies.join(", ");
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(technologies);
 
-            card.appendChild(title);
-            card.appendChild(description);
-            card.appendChild(technologies);
-
-            projectsContainer.appendChild(card);
-        });
-
-    })
-    .catch(error => {
-        projectsContainer.innerHTML =
-            "<p>Unable to load projects. Please try again later.</p>";
-
-        console.error("Project loading error:", error);
+        projectsContainer.appendChild(card);
     });
+}
 
-// ================= CONTACT FORM SUBMISSION =================
+// ================= CONTACT FORM =================
+
+// Backend is not hosted online yet.
+// Keep the form visible, but don't send requests to localhost.
 
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
-contactForm.addEventListener("submit", async function (event) {
+if (contactForm) {
 
-    // Prevent page refresh when submitting the form
-    event.preventDefault();
+    contactForm.addEventListener("submit", function (event) {
 
-    // Get values entered by the visitor
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
+        event.preventDefault();
 
-    // Show sending status
-    formStatus.textContent = "Sending your message...";
-
-    try {
-
-        // Send contact information to backend API
-        const response = await fetch("http://localhost:3000/api/contact", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                message: message
-            })
-        });
-
-        // Read backend response
-        const result = await response.json();
-
-        // Check whether message was saved successfully
-        if (response.ok) {
-
-            formStatus.textContent = "Message sent successfully! Thank you for contacting me.";
-
-            // Clear form after successful submission
-            contactForm.reset();
-
-        } else {
-
+        if (formStatus) {
             formStatus.textContent =
-                result.message || "Unable to send your message.";
+                "Thank you for your interest! Please contact me through my email or LinkedIn.";
         }
-
-    } catch (error) {
-
-        formStatus.textContent =
-            "Unable to connect to the server. Please try again.";
-
-        console.error("Contact form error:", error);
-    }
-
-});
+    });
+}
 
 // ================= WELCOME MESSAGE =================
 

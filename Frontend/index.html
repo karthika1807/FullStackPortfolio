@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Karthika | Developer Portfolio</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Karthika<span>.</span></h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hi, I'm <span>Karthika S</span></h1>
+
+            <h2>Computer Science Student</h2>
+
+            <p>
+                Passionate about software development,
+                problem solving, and exploring new technologies.
+                Currently learning and building projects
+                to grow as a developer.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn">Explore My Projects</a>
+                <a href="#contact" class="btn outline">Contact Me</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+
+        <h2>About <span>Me</span></h2>
+
+        <p>
+            I am a Computer Science Engineering student at VIT Vellore.
+            I enjoy learning programming, solving coding problems,
+            and developing projects using modern technologies.
+            My goal is to become a skilled software developer
+            and build impactful applications.
+        </p>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+
+        <h2>My <span>Skills</span></h2>
+
+        <div class="skills-container">
+            <div class="skill-card">Java</div>
+            <div class="skill-card">HTML</div>
+            <div class="skill-card">CSS</div>
+            <div class="skill-card">JavaScript</div>
+            <div class="skill-card">Python</div>
+            <div class="skill-card">SQL</div>
+            <div class="skill-card">Data Structures</div>
+            <div class="skill-card">Problem Solving</div>
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+
+        <h2>My <span>Projects</span></h2>
+
+        <!-- Projects loaded from backend API -->
+        <div class="projects-container" id="projects-container">
+            <p>Loading projects...</p>
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+
+        <h2>Contact <span>Me</span></h2>
+
+        <p class="contact-intro">
+            Have a project idea or want to connect?
+            Feel free to reach out!
+        </p>
+
+        <!-- Contact Form - Visual Only -->
+        <div class="contact-wrapper">
+
+            <form class="contact-form" id="contact-form">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+                <!-- Visual-only button -->
+                <button type="button" class="btn contact-btn">
+                    Send Message
+                </button>
+
+                <p class="form-note">
+                    Feel free to connect with me through email or social media.
+                </p>
+
+            </form>
+
+        </div>
+
+        <!-- Contact Links -->
+        <div class="contact-links">
+
+            <a href="mailto:karthika180907@gmail.com" class="btn">
+                Email Me
+            </a>
+
+            <a href="https://github.com/karthika1807"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn outline">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/karthika-s-53b2343b5/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn outline">
+                LinkedIn
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Designed & Built by Karthika S</p>
+        <p>VIT Vellore | Computer Science Engineering</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

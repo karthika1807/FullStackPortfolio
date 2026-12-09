@@ -1,5 +1,7 @@
 
- // ================= SMOOTH SCROLLING =================
+const API_URL = "https://fullstackportfolio-igb7.onrender.com";
+
+// ================= SMOOTH SCROLLING =================
 
 document.querySelectorAll("nav a").forEach(link => {
     link.addEventListener("click", function (event) {
@@ -7,6 +9,7 @@ document.querySelectorAll("nav a").forEach(link => {
 
         if (target) {
             event.preventDefault();
+
             target.scrollIntoView({
                 behavior: "smooth"
             });
@@ -24,12 +27,9 @@ if (footer) {
     footer.innerHTML = footer.innerHTML.replace("2026", year);
 }
 
-// ================= DISPLAY PROJECTS =================
+// ================= FALLBACK PROJECTS =================
 
-// Projects are displayed directly so GitHub Pages can show them
-// without requiring a deployed backend.
-
-const projects = [
+const fallbackProjects = [
     {
         title: "Smart Air Quality Monitoring",
         description: "A smart system that monitors air quality using sensors and explores air quality prediction.",
@@ -52,9 +52,13 @@ const projects = [
     }
 ];
 
+// ================= DISPLAY PROJECTS =================
+
 const projectsContainer = document.getElementById("projects-container");
 
-if (projectsContainer) {
+function displayProjects(projects) {
+
+    if (!projectsContainer) return;
 
     projectsContainer.innerHTML = "";
 
@@ -81,23 +85,93 @@ if (projectsContainer) {
     });
 }
 
-// ================= CONTACT FORM =================
+// Fetch projects from MongoDB backend
 
-// Backend is not hosted online yet.
-// Keep the form visible, but don't send requests to localhost.
+async function fetchProjects() {
+
+    try {
+
+        const response = await fetch(`${API_URL}/api/projects`);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch projects");
+        }
+
+        const projects = await response.json();
+
+        if (projects.length > 0) {
+            displayProjects(projects);
+        } else {
+            displayProjects(fallbackProjects);
+        }
+
+    } catch (error) {
+
+        console.error("Error loading projects:", error);
+
+        // Show fallback projects if backend is unavailable
+        displayProjects(fallbackProjects);
+    }
+}
+
+fetchProjects();
+
+// ================= CONTACT FORM =================
 
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
 if (contactForm) {
 
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
         if (formStatus) {
-            formStatus.textContent =
-                "Thank you for your interest! Please contact me through my email or LinkedIn.";
+            formStatus.textContent = "Sending your message...";
+        }
+
+        try {
+
+            const response = await fetch(`${API_URL}/api/contact`, {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Failed to send message");
+            }
+
+            if (formStatus) {
+                formStatus.textContent =
+                    "Thank you! Your message has been sent successfully.";
+            }
+
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error("Contact form error:", error);
+
+            if (formStatus) {
+                formStatus.textContent =
+                    "Unable to send your message right now. Please try again later or contact me through LinkedIn or email.";
+            }
         }
     });
 }

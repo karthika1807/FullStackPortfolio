@@ -5,7 +5,9 @@ const mongoose = require("mongoose");
 require("dotenv").config();
 
 const app = express();
-const PORT = 3000;
+
+// Render provides its own PORT; locally we use 3000
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -24,7 +26,6 @@ const Project = mongoose.model("Project", projectSchema);
 
 // ================= CONTACT SCHEMA =================
 
-// Structure for storing visitor messages
 const contactSchema = new mongoose.Schema({
     name: {
         type: String,
@@ -54,7 +55,6 @@ app.get("/", (req, res) => {
 
 // ================= PROJECT GET API =================
 
-// Fetch all projects
 app.get("/api/projects", async (req, res) => {
     try {
         const projects = await Project.find();
@@ -68,7 +68,6 @@ app.get("/api/projects", async (req, res) => {
 
 // ================= PROJECT POST API =================
 
-// Add a new project
 app.post("/api/projects", async (req, res) => {
     try {
         const newProject = new Project({
@@ -94,7 +93,6 @@ app.post("/api/projects", async (req, res) => {
 
 // ================= CONTACT POST API =================
 
-// Receive and save visitor messages
 app.post("/api/contact", async (req, res) => {
     try {
         const newContact = new Contact({
@@ -103,7 +101,6 @@ app.post("/api/contact", async (req, res) => {
             message: req.body.message
         });
 
-        // Save the visitor's message in MongoDB
         await newContact.save();
 
         res.status(201).json({
@@ -124,7 +121,7 @@ mongoose.connect(process.env.MONGODB_URI)
         console.log("MongoDB connected successfully!");
 
         app.listen(PORT, () => {
-            console.log(`Server is running at http://localhost:${PORT}`);
+            console.log(`Server is running on port ${PORT}`);
         });
     })
     .catch((error) => {
